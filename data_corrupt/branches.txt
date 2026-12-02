@@ -1,0 +1,4 @@
+# chi nhanh (co 1 dong hong: trung ma)
+BR01;Co so chinh
+BR02;Co so phu
+BR01;Trung ma chi nhanh

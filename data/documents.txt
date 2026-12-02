@@ -1,0 +1,22 @@
+BOOK;B001;Lap trinh C++ can ban;2020;3;Nguyen Van A;NXB Giao duc
+BOOK;B002;Cau truc du lieu va giai thuat;2019;4;Tran Van B;NXB DHQG
+BOOK;B003;Co so du lieu;2021;3;Le Thi C;NXB Bach khoa
+BOOK;B004;Mang may tinh;2018;2;Pham Van D;NXB Thong tin
+BOOK;B005;Nhap mon tri tue nhan tao;2022;3;Hoang Van E;NXB Khoa hoc
+BOOK;B006;Toan roi rac;2017;2;Vu Thi F;NXB Giao duc
+EBOOK;E001;Nhap mon du lieu so;2024;Nguyen Van E;5;14
+EBOOK;E002;Python cho khoa hoc du lieu;2025;Mai Thi P;2;10
+EBOOK;E003;Hoc may co ban;2023;Ly Van Q;3;14
+THESIS;L001;Ung dung hoc may trong giao duc;2025;1;Tran Thi C;TS. Pham Van D
+THESIS;L002;He thong goi y hoc lieu;2024;1;Nguyen Thi L;TS. Le Van M
+THESIS;L003;Nhan dang chu viet tay;2023;1;Do Van N;PGS. Tran Van O
+MAGAZINE;M001;Tap chi Tin hoc va Doi song;2026;2;45;10
+MAGAZINE;M002;Tap chi Khoa hoc Giao duc;2026;3;12;9
+MAGAZINE;M003;Tap chi Cong nghe Thong tin;2025;2;78;12
+REFERENCE;R001;Tu dien Anh - Viet;2015;1;Vien Ngon ngu hoc;NXB KHXH
+REFERENCE;R002;Tu dien Tin hoc;2016;2;Nguyen Van K;NXB Khoa hoc
+REFERENCE;R003;Bach khoa toan thu;2014;1;Hoi Toan hoc;NXB Giao duc
+TEXTBOOK;T001;Lap trinh huong doi tuong;2023;10;Le Van B;NXB DHSP;COMP101704
+TEXTBOOK;T002;Giai tich 1;2021;6;Dang Van G;NXB DHSP;MATH101001
+TEXTBOOK;T003;Vat ly dai cuong;2020;5;Bui Thi H;NXB DHSP;PHYS101002
+TEXTBOOK;T004;Xac suat thong ke;2022;5;Ngo Van I;NXB DHSP;MATH102003

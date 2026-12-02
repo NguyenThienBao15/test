@@ -1,0 +1,14 @@
+# tai lieu (co dong hong)
+BOOK;B001;Lap trinh C++ can ban;2020;2;Nguyen Van A;NXB Giao duc
+BOOK;B001;Trung ma tai lieu;2020;2;Nguyen Van A;NXB Giao duc
+BOOK;B002;Thieu truong;2020;2;Nguyen Van A
+
+BOOK;B003;Thua truong;2020;2;Nguyen Van A;NXB Giao duc;du
+COMIC;C001;Loai la;2020;1;Tac gia;NXB
+BOOK;B004;Nam sai dinh dang;20x0;2;Nguyen Van A;NXB Giao duc
+BOOK;B005;So ban am;2020;-3;Nguyen Van A;NXB Giao duc
+TEXTBOOK;T001;Lap trinh huong doi tuong;2023;1;Le Van B;NXB DHSP;COMP101704
+MAGAZINE;M001;Tap chi Tin hoc;2026;2;45;10
+EBOOK;E001;EBook so nguoi doc bang 0;2024;Nguyen Van E;0;14
+EBOOK;E002;Nhap mon du lieu so;2024;Nguyen Van E;3;14
+THESIS;L001;Ung dung hoc may;2025;1;Tran Thi C;TS. Pham Van D

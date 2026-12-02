@@ -1,0 +1,6 @@
+# file sinh ra khi bien dich
+library_demo
+test_*
+!test_*.cpp
+*.o
+.vscode/

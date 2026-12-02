@@ -1,0 +1,17 @@
+Kiem tra ro ri bo nho: g++ -std=c++17 -Wall -Wextra -Wpedantic -g -fsanitize=address,undefined -fno-omit-frame-pointer -I src
+Ngay: 28/11/2026
+
+[PASS] test_borrow_rules
+[PASS] test_corrupt_data
+[PASS] test_document
+[PASS] test_loan
+[PASS] test_menu
+[PASS] test_reader
+[PASS] test_report
+[PASS] test_sample_data
+[PASS] test_data_load
+[PASS] test_module5
+[PASS] library_demo data < demo/kich-ban-demo.txt
+[PASS] library_demo data_corrupt (du lieu hong)
+
+KET QUA: khong phat hien ro ri bo nho hay hanh vi khong xac dinh.

@@ -1,0 +1,80 @@
+diff -ruN a/src/Book.h b/src/Book.h
+--- a/src/Book.h	2026-11-28 16:10:05.588425578 +0000
++++ b/src/Book.h	2026-11-28 16:10:05.589545254 +0000
+@@ -2,7 +2,7 @@
+ #include "Document.h"
+ class Book:public Document{
+ public: Book(const std::string&,const std::string&,int,int,const std::string&,const std::string&);
+- const std::string& getAuthor()const noexcept{return author_;} const std::string& getPublisher()const noexcept{return publisher_;}
++ std::string author()const override{return author_;} const std::string& getAuthor()const noexcept{return author_;} const std::string& getPublisher()const noexcept{return publisher_;}
+  int loanDays()const override{return 14;} std::string kind()const override{return "BOOK";} void save(std::ostream&)const override; void print(std::ostream&)const override;
+ protected: std::string author_,publisher_;
+ };
+diff -ruN a/src/Document.h b/src/Document.h
+--- a/src/Document.h	2026-11-28 16:10:05.593488380 +0000
++++ b/src/Document.h	2026-11-28 16:10:05.594417716 +0000
+@@ -15,6 +15,7 @@
+     virtual std::string kind() const = 0;
+     virtual void save(std::ostream& out) const = 0;
+     virtual void print(std::ostream& out) const;
++    virtual std::string author() const { return {}; }
+     virtual bool isDigital() const noexcept { return false; }
+     virtual int maxConcurrentReaders() const noexcept { return 0; }
+     bool canTakeHome() const noexcept { return isDigital() || loanDays() > 0; }
+diff -ruN a/src/EBook.h b/src/EBook.h
+--- a/src/EBook.h	2026-11-28 16:10:05.597915751 +0000
++++ b/src/EBook.h	2026-11-28 16:10:05.598850333 +0000
+@@ -2,7 +2,7 @@
+ #include "Document.h"
+ class EBook:public Document{
+ public:EBook(const std::string&,const std::string&,int,int,const std::string&,int,int);
+- const std::string& getAuthor()const noexcept{return author_;}int maxConcurrentReaders()const noexcept override{return maxReaders_;}bool isDigital()const noexcept override{return true;}
++ const std::string& getAuthor()const noexcept{return author_;}std::string author()const override{return author_;}int maxConcurrentReaders()const noexcept override{return maxReaders_;}bool isDigital()const noexcept override{return true;}
+  int loanDays()const override{return loanDays_;}std::string kind()const override{return "EBOOK";}void save(std::ostream&)const override;void print(std::ostream&)const override;
+ private:std::string author_;int maxReaders_,loanDays_;
+ };
+diff -ruN a/src/Factories.h b/src/Factories.h
+--- a/src/Factories.h	1970-01-01 00:00:00.000000000 +0000
++++ b/src/Factories.h	2026-11-28 16:10:05.619973693 +0000
+@@ -0,0 +1,3 @@
++#pragma once
++// Shim: Library.cpp va tests/test_document.cpp include "Factories.h", file that la FactoryFunctions.h
++#include "FactoryFunctions.h"
+diff -ruN a/src/Library.cpp b/src/Library.cpp
+--- a/src/Library.cpp	2026-11-28 16:10:05.611228097 +0000
++++ b/src/Library.cpp	2026-11-28 16:10:05.612144398 +0000
+@@ -50,6 +50,6 @@
+  loadLines("inventory.txt",[&](const std::string&s){auto f=fields(s);if(f.size()!=3)throw std::invalid_argument("Dong inventory can 3 truong");Branch*b=findBranch(f[0]);Document*d=documents_.find(f[1]);if(!b||!d||d->isDigital())throw std::invalid_argument("Chi nhanh/tai lieu inventory khong hop le");std::size_t p=0;int n=std::stoi(f[2],&p);if(p!=f[2].size()||n<0)throw std::invalid_argument("So luong inventory khong hop le");b->setAvailable(f[1],n);});
+  loadLines("loans.txt",[&](const std::string&s){Loan l=parseLoan(s,readers_,documents_);if(findLoan(l.getId()))throw std::invalid_argument("Trung ma phieu");if(!l.isReturned()){int readerActive=activeLoans(l.getReader());if(readerActive>=l.getReader()->maxItems())throw std::invalid_argument("Ban doc vuot gioi han phieu dang muon");if(alreadyHasDocument(l.getReader(),l.getDocument()))throw std::invalid_argument("Ban doc co phieu trung tai lieu");if(l.getDocument()->isDigital()){if(activeDigitalReaders(l.getDocument())>=l.getDocument()->maxConcurrentReaders())throw std::invalid_argument("EBook vuot so nguoi doc dong thoi");}else{std::string source=l.getBorrowedBranch();if(source.empty())source=branches_.begin()->first;Branch*b=findBranch(source);if(!b)throw std::invalid_argument("Chi nhanh muon khong ton tai");if(!hasInventoryFile){if(b->available(l.getDocument()->getId())<=0)throw std::invalid_argument("So phieu dang muon vuot ton kho");b->changeAvailable(l.getDocument()->getId(),-1);}}}loans_.push_back(l);});
+  for(const auto&l:loans_){if(l.getId().size()>1&&l.getId()[0]=='L'){try{unsigned long n=std::stoul(l.getId().substr(1));if(n>=nextLoanNumber_)nextLoanNumber_=n+1;}catch(...){}}}
+- for(auto*d:documents_.filter([](Document*){return true;})){if(!d->isDigital()){int sum=0,active=0;for(const auto&b:branches_)sum+=b.second.available(d->getId());for(const auto&l:loans_)if(l.getDocument()==d&&!l.isReturned())++active;if(sum+active!=d->getTotalCopies())std::cerr<<"inventory: tong ban kha dung + dang muon khong khop tong ban tai lieu "<<d->getId()<<'\n';}refreshAvailable(d);}
++ for(auto*d:documents_.filter([](Document*){return true;})){if(!d->isDigital()){int sum=0,active=0;for(const auto&b:branches_)sum+=b.second.available(d->getId());for(const auto&l:loans_)if(l.getDocument()==d&&!l.isReturned())++active;if(sum+active!=d->getTotalCopies())std::cerr<<"inventory: tong ban kha dung + dang muon khong khop tong ban tai lieu "<<d->getId()<<'\n';}try{refreshAvailable(d);}catch(const std::exception&e){std::cerr<<path(dir,"inventory.txt")<<":0: "<<e.what()<<" (tai lieu "<<d->getId()<<"), bo qua ton kho sai\n";}}
+  return true;
+ }
+diff -ruN a/src/Library.h b/src/Library.h
+--- a/src/Library.h	2026-11-28 16:10:05.602330672 +0000
++++ b/src/Library.h	2026-11-28 16:10:05.603227289 +0000
+@@ -21,6 +21,7 @@
+  std::vector<Loan>& getLoans()noexcept{return loans_;}const std::vector<Loan>& getLoans()const noexcept{return loans_;}
+  bool addBranch(const std::string& id,const std::string& name);bool addDocument(Document* doc,const std::string& initialBranch);bool addReader(Reader* reader);
+  const Branch* findBranch(const std::string& id)const;Branch* findBranch(const std::string& id);
++ const std::map<std::string,Branch>& branches()const noexcept{return branches_;}
+  const Loan* findLoan(const std::string& id)const;
+  const Loan& borrow(const std::string& readerId,const std::string& docId,const Date& today,const std::string& branchId="");
+  long giveBack(const std::string& loanId,const Date& returnedDate,const std::string& returnBranch="");
+diff -ruN a/src/Thesis.h b/src/Thesis.h
+--- a/src/Thesis.h	2026-11-28 16:10:05.606766026 +0000
++++ b/src/Thesis.h	2026-11-28 16:10:05.607680579 +0000
+@@ -1,3 +1,3 @@
+ #pragma once
+ #include "Document.h"
+-class Thesis:public Document{public:Thesis(const std::string&,const std::string&,int,int,const std::string&,const std::string&);const std::string& getAuthor()const noexcept{return author_;}int loanDays()const override{return 0;}std::string kind()const override{return "THESIS";}void save(std::ostream&)const override;void print(std::ostream&)const override;private:std::string author_,supervisor_;};
++class Thesis:public Document{public:Thesis(const std::string&,const std::string&,int,int,const std::string&,const std::string&);const std::string& getAuthor()const noexcept{return author_;}std::string author()const override{return author_;}int loanDays()const override{return 0;}std::string kind()const override{return "THESIS";}void save(std::ostream&)const override;void print(std::ostream&)const override;private:std::string author_,supervisor_;};
+diff -ruN a/tests/optional/test_data_load.cpp b/tests/optional/test_data_load.cpp
+--- a/tests/optional/test_data_load.cpp	2026-11-28 16:10:05.616006247 +0000
++++ b/tests/optional/test_data_load.cpp	2026-11-28 16:10:05.617056723 +0000
+@@ -1,3 +1,3 @@
+ #include "Library.h"
+ #include <cassert>
+-int main(){Library lib;assert(lib.load("data"));assert(lib.documents().size()==6);assert(lib.readers().size()==3);assert(lib.findBranch("BR01")!=nullptr);assert(lib.documents().find("B001")->getAvailable()==2);}
++int main(){Library lib;assert(lib.load("data"));assert(lib.documents().size()==22);assert(lib.readers().size()==10);assert(lib.findBranch("BR01")!=nullptr);assert(lib.documents().find("B001")->getAvailable()==2);}

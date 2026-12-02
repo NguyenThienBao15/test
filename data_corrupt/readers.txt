@@ -1,0 +1,10 @@
+# ban doc (co dong hong)
+STUDENT;SV001;Nguyen An;31/12/2027;Cong nghe thong tin
+STUDENT;SV001;Trung ma the;31/12/2027;CNTT
+LECTURER;GV001;Le Binh;31/02/2026;Khoa hoc may tinh
+GUEST;KH001;Tran Chi;30/06/2027;abc
+GUEST;KH002;Ly Duc;31/12/2027;-500
+TEACHER;GV002;Loai la;31/12/2030;Bo mon
+STUDENT;SV002;Thieu truong;31/12/2027
+LECTURER;GV003;Vo Thanh;31/12/2029;Cong nghe phan mem
+GUEST;KH003;Mai Lan;31/12/2027;200000
